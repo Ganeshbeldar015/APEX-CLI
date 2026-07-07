@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import { homedir } from "node:os";
@@ -51,7 +52,6 @@ export class ToolExecutor {
     }
     return abs;
   }
-
   private isExcluded(relPath: string): boolean {
     const norm = this.norm(relPath);
     const segments = norm.split('/');
@@ -67,8 +67,6 @@ export class ToolExecutor {
     }
     return false;
   }
-
-
   private assertNotExcluded(rel: string, op: string): void {
     if (this.isExcluded(rel)) {
       throw new Error(`${op}: path is excluded by policy: ${rel}`);
@@ -252,7 +250,7 @@ export class ToolExecutor {
 
   searchFiles(
     rootRel: string,
-    globPattern: string,
+    globPattern: string = "*",
     contentQuery?: string
   ): string {
     this.assertNotExcluded(rootRel, "search_files");
@@ -290,7 +288,7 @@ export class ToolExecutor {
           walk(full);
         } else if (nameRe.test(ent.name)) {
           if (contentQuery) {
-            if (!this.isProbablyTextFile(full)) continue;
+            if (!isProbablyTextFile(full)) continue;
             const text = fs.readFileSync(full, 'utf8');
             if (!text.includes(contentQuery)) continue;
           }
@@ -441,7 +439,6 @@ readSkill(skillPath: string): string {
 
   return text;
 }
-
 applyApprovedFromTracker(): { errors: string[] } {
   const errors: string[] = [];
   const all = [...this.tracker.getActions()];

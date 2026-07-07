@@ -3,6 +3,8 @@ import {select, isCancel} from "@clack/prompts";
 import figlet from 'figlet';
 
 
+import { runAgentMode } from './agent/orchestrator';
+
 export async function runCLIMode() {
     while (true) {
         const mode = await select({
@@ -19,7 +21,7 @@ export async function runCLIMode() {
 
         if(mode === 'agent') {
             console.log(chalk.green('Agent Mode selected'));
-            
+            await runAgentMode();
         }
         if(mode === 'plan') {
             console.log(chalk.green('Plan Mode selected'));

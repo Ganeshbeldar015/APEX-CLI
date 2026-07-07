@@ -3,7 +3,9 @@ import chalk from "chalk";
 import { defaultAgentConfig } from "./types";
 import { ActionTracker } from "./action-tracker";
 import { ToolExecutor } from "./tool-executor";
- 
+import { createAgentTools } from "./agent-tools"; 
+import { stepCountIs, ToolLoopAgent } from "ai";
+import { getAgentModel } from "../../ai";
 
 
 export async function runAgentMode() {
@@ -19,5 +21,14 @@ const goal = await text({
     const config = defaultAgentConfig();
     const tracker = new ActionTracker();
     const executor = new ToolExecutor(tracker, config);
+    const tools = createAgentTools(executor);
 
+    const agent = new ToolLoopAgent({
+        model: getAgentModel(),
+        stopWhen: stepCountIs(40),
+        instructions:
+          `workspace root: ${config.codebasePath}\n` +
+          `All mutations are staged until approved`,
+        tools,
+    });
 }
