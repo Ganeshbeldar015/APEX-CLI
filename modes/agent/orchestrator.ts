@@ -2,6 +2,7 @@ import { isCancel, text} from "@clack/prompts";
 import chalk from "chalk";
 import { defaultAgentConfig } from "./types";
 import { ActionTracker } from "./action-tracker";
+import { ToolExecutor } from "./tool-executor";
  
 
 
@@ -17,6 +18,6 @@ const goal = await text({
 
     const config = defaultAgentConfig();
     const tracker = new ActionTracker();
-    const executor = new ToolExecutor(config, tracker);
+    const executor = new ToolExecutor(tracker, config);
 
 }
