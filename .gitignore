@@ -5,6 +5,9 @@ node_modules
 out
 dist
 *.tgz
+*.exe
+apex-build
+apex-build.exe
 
 # code coverage
 coverage
